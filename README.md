@@ -1,4 +1,4 @@
-# GitHub public roadmap
+# GitHub public 
 
 :sparkle: View the [official GitHub public product roadmap](https://github.com/orgs/github/projects/4247)[^1]
 
