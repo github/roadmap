@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PichaiTK Unicorn SaaS</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#0f172a;color:white;display:flex}
+.sidebar{width:250px;background:#020617;padding:15px}
+.main{flex:1;padding:20px}
+.card{background:#1e293b;padding:15px;margin:10px 0;border-radius:10px}
+button{padding:8px;margin:5px;background:#22c55e;border:none;color:white;cursor:pointer}
+input,select{padding:8px;margin:5px;width:100%}
+</style>
+</head>
+<body>
+<div class="sidebar">
+<h3>PichaiTK 🚀</h3>
+<button onclick="view('ecom')">E-Commerce</button>
+<button onclick="view('pos')">POS</button>
+<button onclick="view('task')">Task</button>
+<button onclick="view('ai')">AI</button>
+<button onclick="view('chat')">Chat</button>
+</div>
+<div class="main" id="app"></div>
+
+<script>
+let state={view:'ecom',tasks:[],cart:[],thinking:false};
+
+function view(v){state.view=v;render();}
+
+function render(){
+if(state.view==='ecom') return app.innerHTML='<div class=card>E-Commerce Ready</div>';
+if(state.view==='pos') return app.innerHTML='<div class=card>POS Ready</div>';
+if(state.view==='task') return app.innerHTML=taskUI();
+if(state.view==='ai') return app.innerHTML='<div class=card>AI Ready</div>';
+if(state.view==='chat') return app.innerHTML=chatUI();
+}
+
+function taskUI(){
+return `
+<div class=card>
+<h2>Task Manager</h2>
+<input id=search oninput=renderTasks() placeholder=Search>
+<select id=priority onchange=renderTasks()>
+<option value=''>All</option><option>Low</option><option>Medium</option><option>High</option>
+</select>
+<select id=status onchange=renderTasks()>
+<option value=''>All</option><option>Todo</option><option>Done</option>
+</select>
+<input id=title placeholder=Title>
+<input id=desc placeholder=Desc>
+<input id=due type=date>
+<button onclick=addTask()>Add</button>
+<div id=list></div>
+</div>`;
+}
+
+function addTask(){
+state.tasks.push({title:title.value,desc:desc.value,priority:priority.value,status:'Todo',due:due.value});
+renderTasks();
+}
+
+function renderTasks(){
+let q=search.value.toLowerCase();
+list.innerHTML=state.tasks.filter(t=>t.title.toLowerCase().includes(q)).map(t=>{
+let red=(t.due && t.due<=new Date().toISOString().split('T')[0])?'style="border:2px solid red"':'';
+return `<div class=card ${red}>${t.title} (${t.priority})</div>`;
+}).join('');
+}
+
+function chatUI(){
+return `
+<div class=card>
+<input id=q>
+<button onclick=ask()>Ask</button>
+<div id=chat></div>
+</div>`;
+}
+
+function ask(){
+chat.innerHTML+=`<p>You:${q.value}</p><p>AI:${q.value}</p>`;
+}
+
+render();
+</script>
+</body>
+</html>
