@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>PichaiTK SuperApp</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#0f172a;color:white;display:flex}
+.sidebar{width:250px;background:#020617;padding:15px;transition:0.3s}
+.main{flex:1;padding:20px}
+.card{background:#1e293b;padding:15px;margin:10px 0;border-radius:10px}
+button{padding:10px;margin:5px;background:#22c55e;border:none;color:white;cursor:pointer}
+input,select{padding:10px;margin:5px;width:100%}
+</style>
+</head>
+<body>
+<div class="sidebar" id="sidebar">
+<h3>Menu</h3>
+<button onclick="view('ecom')">E-Commerce</button>
+<button onclick="view('pos')">POS</button>
+<button onclick="view('ai')">AI</button>
+<button onclick="view('chat')">Chat</button>
+</div>
+<div class="main" id="app"></div>
+<script src="app.js"></script>
+</body>
+</html>
