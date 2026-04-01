@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PichaiTK SaaS SuperApp</title>
+  <meta name="description" content="PichaiTK SaaS SuperApp: E-commerce, POS, AI, Task Manager, Docs Search, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <style>
+    :root{--bg:#0f172a;--panel:#111827;--card:#1f2937;--muted:#94a3b8;--text:#e5e7eb;--line:#334155;--accent:#22c55e;--danger:#ef4444;--warn:#f59e0b;}
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text)}
+    .app{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+    .sidebar{background:var(--panel);border-right:1px solid var(--line);padding:16px;position:sticky;top:0;height:100vh;overflow:auto;transition:transform .25s ease}
+    .brand{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+    .brand h1{font-size:18px;margin:0}
+    .nav button,.btn{width:100%;margin:6px 0;padding:10px 12px;border:1px solid var(--line);background:#0b1220;color:var(--text);border-radius:10px;cursor:pointer;text-align:left}
+    .nav button:hover,.btn:hover{border-color:#64748b}
+    .content{padding:20px;max-width:1400px;width:100%;margin:0 auto}
+    .topbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+    .topbar input,.topbar select,.field,textarea{background:#0b1220;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+    .card h2,.card h3{margin:0 0 10px}
+    .muted{color:var(--muted)}
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    .row > *{flex:1}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#0b1220;border:1px solid var(--line);font-size:12px}
+    .danger{border-color:rgba(239,68,68,.6)!important;background:rgba(239,68,68,.08)!important}
+    .warn{border-color:rgba(245,158,11,.6)!important;background:rgba(245,158,11,.08)!important}
+    .hidden{display:none}
+    .sidebar-toggle{display:none}
+    .tooltip{position:relative}
+    .tooltip:hover::after{content:attr(data-tip);position:absolute;left:0;top:100%;transform:translateY(8px);background:#020617;border:1px solid var(--line);padding:6px 8px;border-radius:8px;white-space:nowrap;z-index:50}
+    .table{width:100%;border-collapse:collapse}
+    .table th,.table td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+    .loading{position:fixed;inset:auto 16px 16px auto;background:#020617;border:1px solid var(--line);padding:10px 14px;border-radius:999px;display:none;z-index:100}
+    .source{font-size:12px;color:#cbd5e1}
+    img,video{max-width:100%;border-radius:12px;border:1px solid var(--line)}
+    @media (max-width: 900px){.app{grid-template-columns:1fr}.sidebar{position:fixed;left:0;top:0;z-index:30;transform:translateX(-100%);width:280px}.sidebar.open{transform:translateX(0)}.sidebar-toggle{display:inline-flex}.content{padding:14px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <h1>PichaiTK SaaS</h1>
+        <button class="btn sidebar-toggle tooltip" data-tip="ปิด/เปิดแถบเมนู" onclick="toggleSidebar()">☰</button>
+      </div>
+      <div class="nav">
+        <button class="tooltip" data-tip="แดชบอร์ดรวม" onclick="go('dashboard')">Dashboard</button>
+        <button class="tooltip" data-tip="ร้านค้า + ตะกร้า + คูปอง" onclick="go('ecom')">E-Commerce</button>
+        <button class="tooltip" data-tip="ขายหน้าร้าน + คลังสินค้า" onclick="go('pos')">POS</button>
+        <button class="tooltip" data-tip="จัดการงาน + Assign + Filter" onclick="go('tasks')">Task Manager</button>
+        <button class="tooltip" data-tip="ค้นหาเอกสารในระบบ" onclick="go('docs')">Docs Search</button>
+        <button class="tooltip" data-tip="สร้างรูปด้วย Gemini" onclick="go('image')">Image Gen</button>
+        <button class="tooltip" data-tip="สร้างวิดีโอด้วย Veo" onclick="go('video')">Video Gen</button>
+        <button class="tooltip" data-tip="แชท AI + Search grounding" onclick="go('chat')">AI Chat</button>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3>MIT License</h3>
+        <div class="muted">Copyright (c) 2026 PichaiTK</div>
+        <div class="muted">tootack__@outlook.co.th</div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div class="topbar">
+        <button class="btn sidebar-toggle tooltip" data-tip="เปิด/ปิดเมนู" onclick="toggleSidebar()">☰ Menu</button>
+        <input id="globalSearch" placeholder="Search docs, products, tasks..." oninput="render()" />
+        <select id="tenantFilter" onchange="render()">
+          <option value="all">All Tenants</option>
+          <option value="PichaiTK">PichaiTK</option>
+          <option value="DemoCorp">DemoCorp</option>
+        </select>
+      </div>
+      <div id="app"></div>
+    </main>
+  </div>
+  <div class="loading" id="loading">Loading…</div>
+  <script src="app.js"></script>
+</body>
+</html>
