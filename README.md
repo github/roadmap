@@ -4,15 +4,15 @@
 
 Our product roadmap is where you can learn about what features we're working on, what stage they're in, and when we expect to bring them to you. Have any questions or comments about items on the roadmap? Share your feedback via [GitHub public feedback discussions](https://github.com/github/feedback/discussions).
 
-The roadmap repository is for communicating GitHub’s roadmap. Existing issues are currently read-only, and we are locking conversations, as we get started. Interaction limits are also in place to ensure issues originate from GitHub. If you have feedback about this roadmap repository itself, such as how the issues are presented, let us know through [general feedback in GitHub public feedback discussions](https://github.com/orgs/community/discussions/new?category=general).
+The roadmap repository is for communicating GitHub's roadmap. Existing issues are currently read-only, and conversations are locked as we get started. Interaction limits are also in place to ensure issues originate from GitHub. If you have feedback about this roadmap repository itself, such as how the issues are presented, let us know through [general feedback in GitHub public feedback discussions](https://github.com/orgs/community/discussions/new?category=general).
 
 ## Guide to the roadmap
 
-Every item on the roadmap is an issue, with a label that indicates each of the following:
+Every item on the roadmap is an issue, with labels that indicate each of the following:
 
 * A **release phase** that describes the next expected phase of the roadmap item. See below for a guide to release phases.
 * One or more **product SKU** labels that indicate which product SKUs we expect the feature to be available in. For a list of current product SKUs, see below.
-* One or more **deployment models** (cloud, server). Where not stated, features will generally come out Cloud first, and follow on GHES at or soon after GA.
+* One or more **deployment models** (cloud, server). Where not stated, features will generally come out cloud first and follow on GHES at or soon after GA.
 * Once a feature is delivered, the **shipped** label will be applied to the roadmap issue and the issue will be closed with a comment linking to the relevant [Changelog](https://github.blog/changelog/) post.
 
 ## Release phases
