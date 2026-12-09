@@ -2,7 +2,7 @@
 
 ✨  View the [official GitHub public product roadmap](https://github.com/orgs/github/projects/4247)
 
-Our product roadmap is where you can learn about what features we're working on, what stage they're in, and when we expect to bring them to you. Have any questions or comments about items on the roadmap? Share your feedback via [GitHub public feedback discussions](https://github.com/github/feedback/discussions).
+Our product roadmap is where you can learn about what features we're working on, what stage they're in, and when we expect to bring them to you. Have any questions or comments about items on the roadmap? Share your feedback via [GitHub public feedback discussions](https://github.com/orgs/community/discussions).
 
 The roadmap repository is for communicating GitHub's roadmap. Existing issues are currently read-only, and conversations are locked as we get started. Interaction limits are also in place to ensure issues originate from GitHub. If you have feedback about this roadmap repository itself, such as how the issues are presented, let us know through [general feedback in GitHub public feedback discussions](https://github.com/orgs/community/discussions/new?category=general).
 
